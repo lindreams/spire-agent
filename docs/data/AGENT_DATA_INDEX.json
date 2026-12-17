@@ -1,0 +1,1106 @@
+[
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/achievements.json",
+    "count": 4,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.403819",
+    "sha256": "e91cdfe312228202b03896db9e2421cd169241947a9c2c232abb6a403cca2d1a"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/blights.json",
+    "count": 13,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.403819",
+    "sha256": "8382e96575d4fdb6c968823ff06f49ba0b28a07fc5d785e99155b33c47efcb44"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/card_powers.json",
+    "count": 66,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.403819",
+    "sha256": "500e15815c0dbde415b5d1a343e18d5d17f6e52c970529e12bb1d57dbdd1fd6b"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/cards.json",
+    "count": 360,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.405892",
+    "sha256": "030df281724ac6d4e3400ddefc120a51d13f68049069d0f5b268abbfb54c8657"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/characters.json",
+    "count": 4,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.406914",
+    "sha256": "bf9bebcc24163e0b606ab507dc7675ff88dbeb3c8412be66d0756f654b2d69ec"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/events.json",
+    "count": 52,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.406914",
+    "sha256": "31dcb9f765f6900a84507bea9afcd8051f3f50eb326ed91c51d33356f3dda6c4"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/keywords.json",
+    "count": 48,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.407912",
+    "sha256": "1764340caf31b0432fa05745246b44cc4df6768a8b7b28644923ad20cf57cbfc"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/de.json",
+    "count": 1001,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.410418",
+    "sha256": "2232e833154a0e0580de0cc746996d47373f961964c7e85e492dc411d0b4a5b1"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/en.json",
+    "count": 7,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.410939",
+    "sha256": "c0474ef9730fd6ecfb57562f158907f146d12909eb7549c19eceafbf0e21e6da"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/es.json",
+    "count": 1013,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.411964",
+    "sha256": "676696df2efa104f882fd23e9caf0e6fb054b673f9e39bc63de2df6e27c229f5"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/fr.json",
+    "count": 1005,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.412946",
+    "sha256": "8b4bd2f53b5db18b64dcffade303b9b6367955699fe6f522b70a480d0484c6dd"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/it.json",
+    "count": 1013,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.415462",
+    "sha256": "0bfb4ae6010da7b910319f03ad71241ddcbf32b202fb9aad428b2e5a62042f1b"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/ja.json",
+    "count": 1011,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.416977",
+    "sha256": "2839ddd87420426cc92efd042972414a337a140447782a996a135b2b939ab86b"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/ko.json",
+    "count": 1013,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.418976",
+    "sha256": "ee443547dc5fc0bedc03c9fc4dad6ffd695874be2d993509f36529e358e0ed25"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/pl.json",
+    "count": 1011,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.421513",
+    "sha256": "51a02beb385922b59b16e694e86bd5f87ae9a24e72e067facbd9bc286241c118"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/pt.json",
+    "count": 1003,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.423518",
+    "sha256": "9759927adb696c5926128431c04e94afda81dc50975cf5fdd34a3b7d8a91f1ac"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/ru.json",
+    "count": 1003,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.424501",
+    "sha256": "ac44bb9631535af93f73861e6db658a2e30bdba177a3f13a897aed7a194162dd"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/th.json",
+    "count": 1003,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.427016",
+    "sha256": "aa55d23785cfbffafc13b7f2fe48f68fcf4ed9ca17c4936ec844e4d5a50996df"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/tr.json",
+    "count": 1014,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.428559",
+    "sha256": "43d03151bc56c2ac3c1e5cb926aa224076bf14824afdfcd8164fb928beae07cc"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/localization/zh.json",
+    "count": 1013,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.429547",
+    "sha256": "7652805d8c0a64085a49a40d2a07c69ed5199091f18fca6bd3ffd6fcf4ad9778"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/mechanics.json",
+    "count": 7,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.429547",
+    "sha256": "1e64ff37654c52574957337e452397c943487fee2d1959b600b0675a7b6b1db7"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/monsters.json",
+    "count": 68,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.430554",
+    "sha256": "c9f4a7eafec04cb8d051677cf99a8d4ef6de6130327fd558792d29392cbc84cd"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/orbs.json",
+    "count": 5,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.431070",
+    "sha256": "9a58632a5c2212e929e600983f4980c94e0c80f48c657dc8951202c22f64ab85"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/potions.json",
+    "count": 42,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.431070",
+    "sha256": "d06e7dbd36f66c70ca4ec4e163aa7b452a60cd1c8dc4074c8e1d8dd585856bdc"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/powers.json",
+    "count": 146,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.432074",
+    "sha256": "03e13af064aa651f999838eb20cd10a832872a4c0d7f108fe5c44862e37f205e"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/relic_values.json",
+    "count": 2,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.433075",
+    "sha256": "c77a285089ef62588647e762c5ca0b0ae8d0753dbcf610b8d80af04b59fc0235"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/relics.json",
+    "count": 181,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.433075",
+    "sha256": "8b0f38fc71400ce3a8086a6cdcaabedec6b16077676a0c8d577bef034afca52b"
+  },
+  {
+    "dataset": "sts1",
+    "path": "data/sts1/stances.json",
+    "count": 4,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.434074",
+    "sha256": "075097ce33e4d46ebb4664e2facc7a23e66231b9497410b8207b5786dd1025c4"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/achievements.json",
+    "count": 0,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.434074",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/blights.json",
+    "count": 0,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.434074",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/card_powers.json",
+    "count": 239,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.435099",
+    "sha256": "727624c78b2aef5e48505b5fe67cbdb00a8af8235aa1219e933dac6ad5e0b9f5"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/cards.json",
+    "count": 577,
+    "shape": "list",
+    "mtime": "2026-09-01T14:36:45.058306",
+    "sha256": "6ad6a5d727fdfc91ad57971a1cd412419cb1b10c4597a6a5d23c669653ba4b4c"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/changelog.json",
+    "count": 2,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.437183",
+    "sha256": "f8ce1e9e6fd935dd368c5ee2c257324acf3f3fe647116088d22aab40a65826b3"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/characters.json",
+    "count": 5,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.439177",
+    "sha256": "83c5092e0596f3e340b0cf658e65fa07307c93307566b116e0afd88a68d4553c"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/enchantments.json",
+    "count": 22,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.440187",
+    "sha256": "1d278ab33194e127d3d912b8860599a9df028135bd3507df7c699e3752b8afad"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/events.json",
+    "count": 66,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.440700",
+    "sha256": "35fd11b426686e0b1bc2ba173e062c6e53e6f60cc69f0e479e6892ec20763f5b"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.103.2/cards.json",
+    "count": 576,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.442714",
+    "sha256": "49aae1fa93c30cda73a7bb49c9c1c8ca88d79d63aaf5103f45ec782a5edc3675"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.103.2/enchantments.json",
+    "count": 22,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.442714",
+    "sha256": "f8a44a87b8609d9f2b7ee7558b47bbc77c6d5e59f859f88d1890133249558781"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.103.2/events.json",
+    "count": 66,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.443726",
+    "sha256": "61352fe0a54c85756e309cff6b9792d3c696e2e7e556b98a1e8b44111e2e523a"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.103.2/keywords.json",
+    "count": 7,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.443726",
+    "sha256": "839a741dc846d5422df48342900f21441a214aa41f1decbaf436af6b1a2c2bc5"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.103.2/monsters.json",
+    "count": 111,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.445239",
+    "sha256": "c1eae3c080f6d885af62542f984d2495339440ecaabdcb3b4f9259565cded30c"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.103.2/potions.json",
+    "count": 63,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.445239",
+    "sha256": "2117966be180d88c765939b6f2e6641eae1af231bb5ff938b5061a3e8130f289"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.103.2/powers.json",
+    "count": 243,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.446247",
+    "sha256": "31f0abbac2e087cb5e306b42c8405c9c16f086f67f3e8e64e945ef32edfa3a71"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.103.2/relics.json",
+    "count": 293,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.446750",
+    "sha256": "6c0d034f9e1d6e9cdd9d41b496066a01488653210586aad1ae0e0670985882ed"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.107.1/cards.json",
+    "count": 577,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.447753",
+    "sha256": "941254971efb9de08a0b032db73364d7269c7adaa067946417bcccef93c1e178"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.107.1/enchantments.json",
+    "count": 22,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.447753",
+    "sha256": "1d278ab33194e127d3d912b8860599a9df028135bd3507df7c699e3752b8afad"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.107.1/events.json",
+    "count": 66,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.448753",
+    "sha256": "35fd11b426686e0b1bc2ba173e062c6e53e6f60cc69f0e479e6892ec20763f5b"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.107.1/keywords.json",
+    "count": 7,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.449754",
+    "sha256": "839a741dc846d5422df48342900f21441a214aa41f1decbaf436af6b1a2c2bc5"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.107.1/monsters.json",
+    "count": 111,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.450756",
+    "sha256": "315646413c1a8a88b1dffb2d35743da60c00029af49268f467d989cb2d574ae8"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.107.1/potions.json",
+    "count": 63,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.451276",
+    "sha256": "2117966be180d88c765939b6f2e6641eae1af231bb5ff938b5061a3e8130f289"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.107.1/powers.json",
+    "count": 241,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.454273",
+    "sha256": "f3cd9c4fa378edcd955073fde4ec6fd5a4ac3d1767bcedc2c1e0f462cb65c3d4"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.107.1/relics.json",
+    "count": 296,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.454273",
+    "sha256": "f108be42470b0993b1b2310e5981e1b950d9254c00bafa490872370c6c6b8d73"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.99.1/cards.json",
+    "count": 576,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.456302",
+    "sha256": "a869a09ba0ce765a63e849be265bc5aa10a9d5933171781be60e17e1ce34c2fb"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.99.1/enchantments.json",
+    "count": 22,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.456302",
+    "sha256": "25e627f63e011ed705b7d598125fbf469ac3dc56adff56e75c29678d20662a7e"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.99.1/events.json",
+    "count": 66,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.458313",
+    "sha256": "bee92d03c38754a63e9dd10487a70a203a20fb96ce183e3f0bf88d22928d3192"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.99.1/keywords.json",
+    "count": 7,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.458313",
+    "sha256": "839a741dc846d5422df48342900f21441a214aa41f1decbaf436af6b1a2c2bc5"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.99.1/monsters.json",
+    "count": 111,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.458313",
+    "sha256": "65bc4939fd97a261f7f0e838b6e27873f26fa68acd4853eb9074178fad9660b8"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.99.1/potions.json",
+    "count": 63,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.459830",
+    "sha256": "aed813e76d45dbd0ef5923e3b779a41cff95638e7aa8fa3d4788af37339c925b"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.99.1/powers.json",
+    "count": 241,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.460342",
+    "sha256": "8c33aba1080970c9e10f28a9ae2aa9f4e7a45b5ef8b552b4ad34b73e5a56270e"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/0.99.1/relics.json",
+    "count": 288,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.460342",
+    "sha256": "130a202040bedf2616fb05175dbf90da58f1b369451056b21e463f48a6aac4a1"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/history/versions.json",
+    "count": 3,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.460342",
+    "sha256": "3cc6f4fe0e5d09a807144fa16998e4fff190ce33501a5887879cd727c7089b3d"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/keywords.json",
+    "count": 7,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.461362",
+    "sha256": "839a741dc846d5422df48342900f21441a214aa41f1decbaf436af6b1a2c2bc5"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/de.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.463351",
+    "sha256": "7e4a54433a12c10c7627ba82d26925216676de53f3d871a3bba15e86075242c7"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/en.json",
+    "count": 133,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.463351",
+    "sha256": "4032eb3e548a15de991460abdf652fee0b9dcb14d13a5ab383825d46c95e25e5"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/es.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.466897",
+    "sha256": "92167625e045944315c960d1a21224d2f0384f6810eff12dc30359fd56baa1e9"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/fr.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.468704",
+    "sha256": "97dfb870b77a927596dbeb5a4800adfd206f9ba690a6036bfd109fbdc36c805b"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/it.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.472051",
+    "sha256": "d15d6a5e13e52ae361dcd2207409e16d37e1018c2912125ba791ad40483e874b"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/ja.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.474041",
+    "sha256": "e70fccf4143086f6ec084e08204a9560486cbf74a6255e2e3feac96cdf1417bc"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/ko.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.476265",
+    "sha256": "62458181a00ae9ca95023cf9bda251373467a7ab48dfa11e23a07dd91a316354"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/pl.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.478283",
+    "sha256": "3661fc16963a78c3556d21f9b97a1b2cc0ed0d279b20f6659f24ce267283131c"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/pt.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.479787",
+    "sha256": "3e288d182afba56e43965c98beb21bfe3b1c57af6fc9a93f4f28071bf2c9557c"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/ru.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.482795",
+    "sha256": "1bac22e2d3cff4d88a03796392cf43c13e240bfb5dbe94ff4fa8fcbe1f2027fb"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/th.json",
+    "count": 1285,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.484802",
+    "sha256": "ddd305c89a1e96b4d102f2a263ddd416aab0a45974e08e0af3dbad442b6fb3cc"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/tr.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.486310",
+    "sha256": "74850c052256cf5f2a1aa228a76d4e66f7e7461cfc2f62c3f54ac768464ec596"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/localization/zh.json",
+    "count": 1403,
+    "shape": "dict",
+    "mtime": "2026-09-07T20:17:10.327000",
+    "sha256": "db164afebac4c38ed884a9ebeaefca181dee94e3c37535874cfedcbf45916421"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/mechanics.json",
+    "count": 7,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.488409",
+    "sha256": "c857a0c3cd6c6741a54aba7a2de892f5848b85402ece365f1bc35853cd22c920"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/monsters.json",
+    "count": 111,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.490929",
+    "sha256": "315646413c1a8a88b1dffb2d35743da60c00029af49268f467d989cb2d574ae8"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/orbs.json",
+    "count": 0,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.490929",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/patch_notes.json",
+    "count": 122,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.494473",
+    "sha256": "4b81529ba1b136fdf2272c871dc0aafc0e11cbe8d7029da8fd8ab4b56cf44f27"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/potions.json",
+    "count": 63,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.494473",
+    "sha256": "2117966be180d88c765939b6f2e6641eae1af231bb5ff938b5061a3e8130f289"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/powers.json",
+    "count": 241,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.495999",
+    "sha256": "f3cd9c4fa378edcd955073fde4ec6fd5a4ac3d1767bcedc2c1e0f462cb65c3d4"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/relics.json",
+    "count": 296,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.495999",
+    "sha256": "f108be42470b0993b1b2310e5981e1b950d9254c00bafa490872370c6c6b8d73"
+  },
+  {
+    "dataset": "sts2",
+    "path": "data/sts2/stances.json",
+    "count": 0,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.495999",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/achievements.json",
+    "count": 0,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.434074",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/blights.json",
+    "count": 0,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.434074",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/card_powers.json",
+    "count": 239,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.435099",
+    "sha256": "727624c78b2aef5e48505b5fe67cbdb00a8af8235aa1219e933dac6ad5e0b9f5"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/cards.json",
+    "count": 717,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:51.035082",
+    "sha256": "f5d8cb7a6dedf6fdca48ffe5f99db872d0898007c2bbbc6f8db717f69abe3eb8"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/changelog.json",
+    "count": 3,
+    "shape": "list",
+    "mtime": "2026-12-17T16:16:00.035174",
+    "sha256": "5847d59b5617c28d5dfed93537a7f464ccf9cf0ed6cf64d45c2e3df26a89ed42"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/characters.json",
+    "count": 7,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:51.506520",
+    "sha256": "5b88f712be2458bd34a7b0564b92249288b381d229c240b7ddb98c62a4653b80"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/enchantments.json",
+    "count": 22,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:51.343246",
+    "sha256": "fbf89fd894f023fc498e649844aa25c9895346a8cac77fa24a5c8f4d05c65b66"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/events.json",
+    "count": 71,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:46.281860",
+    "sha256": "92ebeac3e088fd773237d0ccfb95739abfaad809872a161ba5b61872fcc6ac23"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.103.2/cards.json",
+    "count": 576,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.442714",
+    "sha256": "49aae1fa93c30cda73a7bb49c9c1c8ca88d79d63aaf5103f45ec782a5edc3675"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.103.2/enchantments.json",
+    "count": 22,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.442714",
+    "sha256": "f8a44a87b8609d9f2b7ee7558b47bbc77c6d5e59f859f88d1890133249558781"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.103.2/events.json",
+    "count": 66,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.443726",
+    "sha256": "61352fe0a54c85756e309cff6b9792d3c696e2e7e556b98a1e8b44111e2e523a"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.103.2/keywords.json",
+    "count": 7,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.443726",
+    "sha256": "839a741dc846d5422df48342900f21441a214aa41f1decbaf436af6b1a2c2bc5"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.103.2/monsters.json",
+    "count": 111,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.445239",
+    "sha256": "c1eae3c080f6d885af62542f984d2495339440ecaabdcb3b4f9259565cded30c"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.103.2/potions.json",
+    "count": 63,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.445239",
+    "sha256": "2117966be180d88c765939b6f2e6641eae1af231bb5ff938b5061a3e8130f289"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.103.2/powers.json",
+    "count": 243,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.446247",
+    "sha256": "31f0abbac2e087cb5e306b42c8405c9c16f086f67f3e8e64e945ef32edfa3a71"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.103.2/relics.json",
+    "count": 293,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.446750",
+    "sha256": "6c0d034f9e1d6e9cdd9d41b496066a01488653210586aad1ae0e0670985882ed"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.107.1/cards.json",
+    "count": 577,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.447753",
+    "sha256": "941254971efb9de08a0b032db73364d7269c7adaa067946417bcccef93c1e178"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.107.1/enchantments.json",
+    "count": 22,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.447753",
+    "sha256": "1d278ab33194e127d3d912b8860599a9df028135bd3507df7c699e3752b8afad"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.107.1/events.json",
+    "count": 66,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.448753",
+    "sha256": "35fd11b426686e0b1bc2ba173e062c6e53e6f60cc69f0e479e6892ec20763f5b"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.107.1/keywords.json",
+    "count": 7,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.449754",
+    "sha256": "839a741dc846d5422df48342900f21441a214aa41f1decbaf436af6b1a2c2bc5"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.107.1/monsters.json",
+    "count": 111,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.450756",
+    "sha256": "315646413c1a8a88b1dffb2d35743da60c00029af49268f467d989cb2d574ae8"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.107.1/potions.json",
+    "count": 63,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.451276",
+    "sha256": "2117966be180d88c765939b6f2e6641eae1af231bb5ff938b5061a3e8130f289"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.107.1/powers.json",
+    "count": 241,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.454273",
+    "sha256": "f3cd9c4fa378edcd955073fde4ec6fd5a4ac3d1767bcedc2c1e0f462cb65c3d4"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.107.1/relics.json",
+    "count": 296,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.454273",
+    "sha256": "f108be42470b0993b1b2310e5981e1b950d9254c00bafa490872370c6c6b8d73"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.99.1/cards.json",
+    "count": 576,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.456302",
+    "sha256": "a869a09ba0ce765a63e849be265bc5aa10a9d5933171781be60e17e1ce34c2fb"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.99.1/enchantments.json",
+    "count": 22,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.456302",
+    "sha256": "25e627f63e011ed705b7d598125fbf469ac3dc56adff56e75c29678d20662a7e"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.99.1/events.json",
+    "count": 66,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.458313",
+    "sha256": "bee92d03c38754a63e9dd10487a70a203a20fb96ce183e3f0bf88d22928d3192"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.99.1/keywords.json",
+    "count": 7,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.458313",
+    "sha256": "839a741dc846d5422df48342900f21441a214aa41f1decbaf436af6b1a2c2bc5"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.99.1/monsters.json",
+    "count": 111,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.458313",
+    "sha256": "65bc4939fd97a261f7f0e838b6e27873f26fa68acd4853eb9074178fad9660b8"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.99.1/potions.json",
+    "count": 63,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.459830",
+    "sha256": "aed813e76d45dbd0ef5923e3b779a41cff95638e7aa8fa3d4788af37339c925b"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.99.1/powers.json",
+    "count": 241,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.460342",
+    "sha256": "8c33aba1080970c9e10f28a9ae2aa9f4e7a45b5ef8b552b4ad34b73e5a56270e"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/0.99.1/relics.json",
+    "count": 288,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.460342",
+    "sha256": "130a202040bedf2616fb05175dbf90da58f1b369451056b21e463f48a6aac4a1"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/history/versions.json",
+    "count": 3,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.460342",
+    "sha256": "3cc6f4fe0e5d09a807144fa16998e4fff190ce33501a5887879cd727c7089b3d"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/keywords.json",
+    "count": 7,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:45.667104",
+    "sha256": "839a741dc846d5422df48342900f21441a214aa41f1decbaf436af6b1a2c2bc5"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/de.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.194854",
+    "sha256": "b130c132c725de31a005ac6523505d2caf03a6870d5e6d51e7b4dee9b36cf10a"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/en.json",
+    "count": 135,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:58.696563",
+    "sha256": "25ddc9a1a71ea3faf8fb5bf9fb9668ee7b654083c70637964f39622962f87d17"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/es.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.263616",
+    "sha256": "5affb995ef2c4a8ddbac67cf5b3db491de8683f06506f5c124a20382dcef4270"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/fr.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.223250",
+    "sha256": "b2bb461ef2d7c20b7e5e7266a5cc109471e484b3965a84c45b595d283c938462"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/it.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.245234",
+    "sha256": "92cb3f017e4527c926daad8fa6735924d61cf6381b8bd093d028cb3cc1506b24"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/ja.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.407705",
+    "sha256": "16d37295f1e9973f509ff2386007654f6d3d7099351c2161922f39459e099630"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/ko.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.434003",
+    "sha256": "2526eb3595ef411c25e4a10a2c8ca53d53bcdd49341239d6ff2ab9a93ad1dcfa"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/pl.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.310520",
+    "sha256": "16f21f8f25cdd3a381bdca9a667dc7a0a5019a5f1e9e50d88a8ba33959040893"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/pt.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.290806",
+    "sha256": "22d6a514717979f60c301f93f7022c234a094b51e966f7b9d5211bab65e4d17f"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/ru.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.340131",
+    "sha256": "436666490e87ce03479b83734d1230dda6a799dda9ab1220f32f22deb854c5c6"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/th.json",
+    "count": 1311,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.382044",
+    "sha256": "23e207f1000456a04ba74a17ee08662e80d12534fcee83645c3ed6c56270938c"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/tr.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.361953",
+    "sha256": "e54144f9266ffdbebaf9995a6ec88226db922c31916cb659cbcbcaf96bcdf4c8"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/localization/zh.json",
+    "count": 1617,
+    "shape": "dict",
+    "mtime": "2026-12-17T16:15:59.451669",
+    "sha256": "7979e593860d9a176c4f548685c25662123be0f0cb1dbc514d5a19a88448cc76"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/mechanics.json",
+    "count": 7,
+    "shape": "dict",
+    "mtime": "2026-08-30T16:36:41.488409",
+    "sha256": "c857a0c3cd6c6741a54aba7a2de892f5848b85402ece365f1bc35853cd22c920"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/monsters.json",
+    "count": 113,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:47.028721",
+    "sha256": "b6d7d74cea1d651cd7b90d5e58e9e173be147ea522663c99947c2fc4769a4b16"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/orbs.json",
+    "count": 0,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.490929",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/patch_notes.json",
+    "count": 131,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:59.733578",
+    "sha256": "b9bc408a636fdcd386e73d15f747ea640bc5362eae4f61b08a4944811a417132"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/potions.json",
+    "count": 67,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:51.286174",
+    "sha256": "052cbb127d3fcbbe88a69765c1cacd48e482cbd2d53c4963cea24c09af33a7c0"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/powers.json",
+    "count": 285,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:51.327199",
+    "sha256": "4fdb5c5c75cbec2378618318b96ff828fcfd63c7c011d292768b650be5787fe0"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/relics.json",
+    "count": 315,
+    "shape": "list",
+    "mtime": "2026-12-17T16:15:51.238814",
+    "sha256": "6d5fc94036ab3e2d9c9475819739b708ba4b5381cfd3271c8cf91c3e7dda5403"
+  },
+  {
+    "dataset": "beta",
+    "path": "D:/Projects/spire-audit-20261217/data/sts2/stances.json",
+    "count": 0,
+    "shape": "list",
+    "mtime": "2026-08-30T16:36:41.495999",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+]
