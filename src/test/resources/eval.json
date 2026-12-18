@@ -1,0 +1,12 @@
+[
+  {"key":"relics1","gameCode":"STS1","tool":"search_relics","keyword":"赤牛","id":"AKABEKO","question":"一代遗物赤牛对第一次攻击有多少额外伤害？","checks":["(?<!\\d)8(?!\\d)","额外|增加|提高|多造成|加成"]},
+  {"key":"relics2","gameCode":"STS2","tool":"search_relics","keyword":"Akabeko","id":"AKABEKO","question":"In STS2 what buff and amount does the Akabeko relic grant?","checks":["\\b8\\b","vigor"]},
+  {"key":"potions1","gameCode":"STS1","tool":"search_potions","keyword":"Ambrosia","id":"AMBROSIA","question":"In STS1 which stance does the Ambrosia potion give?","checks":["divinity"]},
+  {"key":"potions2","gameCode":"STS2","tool":"search_potions","keyword":"灰水","id":"ASHWATER","question":"二代药水灰水能对多少张手牌做什么？","checks":["任意|不限","消耗"]},
+  {"key":"monsters1","gameCode":"STS1","tool":"search_monsters","keyword":"酸液史莱姆（大）","id":"ACIDSLIME_L","question":"一代怪物酸液史莱姆（大）普通难度生命范围是多少？","checks":["(?<!\\d)65(?!\\d)","(?<!\\d)69(?!\\d)"]},
+  {"key":"monsters2","gameCode":"STS2","tool":"search_monsters","keyword":"Aeonglass","id":"AEONGLASS","question":"In STS2 how much HP does the Aeonglass boss have on normal difficulty?","checks":["\\b512\\b"]},
+  {"key":"events1","gameCode":"STS1","tool":"search_events","keyword":"A Note For Yourself","id":"NOTEFORYOURSELF","question":"In STS1's A Note For Yourself event, what is loose in the pillar?","checks":["brick"]},
+  {"key":"events2","gameCode":"STS2","tool":"search_events","keyword":"深渊浴场","id":"ABYSSAL_BATHS","question":"二代事件深渊浴场里，池子上方升起的是什么？","checks":["雾气|蒸[汽气]"]},
+  {"key":"keywords1","gameCode":"STS1","tool":"search_keywords","keyword":"人工制品","id":"ARTIFACT","question":"一代关键词人工制品能防止什么？","checks":["负面|减益|debuff"]},
+  {"key":"keywords2","gameCode":"STS2","tool":"search_keywords","keyword":"Eternal","id":"ETERNAL","question":"In STS2 which two operations does the Eternal keyword prevent?","checks":["remov","transform"]}
+]

@@ -1,11 +1,8 @@
 package com.spire.agent.service;
 
 import com.spire.agent.client.LangChainClient;
-import com.spire.agent.tool.CardSearchTool;
-import com.spire.agent.tool.CardDetailTool;
 import com.spire.agent.tool.ToolRegistry;
-import dev.langchain4j.agent.tool.Tool;
-import dev.langchain4j.agent.tool.ToolSpecification;
+import tools.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
@@ -35,6 +32,27 @@ public class AgentService {
 
     public String chat(String message) {
 
+        return chatWithTrace(message).answer;
+    }
+
+    private static final ObjectMapper JSON = new ObjectMapper();
+
+    public AgentTrace chatWithTrace(String message) {
+        var trace = new AgentTrace(message);
+        long start = System.nanoTime();
+        try {
+            run(message, trace);
+            return trace;
+        } catch (RuntimeException e) {
+            trace.error = e.getClass().getName();
+            throw e;
+        } finally {
+            trace.elapsedMs = AgentTrace.millis(start);
+            log.info("agent_trace {}", JSON.writeValueAsString(trace));
+        }
+    }
+
+    private String run(String message, AgentTrace trace) {
         // 1. 初始化消息上下文
         List<ChatMessage> messages = new ArrayList<>();
 
@@ -65,41 +83,38 @@ public class AgentService {
                     .build();
 
             // 调用模型
-            ChatResponse response = langChainClient.chat(request);
+            ChatResponse response = trace.model(() -> langChainClient.chat(request));
 
             AiMessage aiMessage = response.aiMessage();
 
             // 3. 模型直接回答，结束循环
             if (!aiMessage.hasToolExecutionRequests()) {
-                return aiMessage.text();
+                return trace.finish("ANSWER", aiMessage.text());
             }
 
             // 4. 限制工具调用轮数
             if (toolRounds >= MAX_TOOL_ROUNDS) {
-                return "工具调用轮数达到上限，暂时无法完成回答。";
+                return trace.finish("ROUND_LIMIT", "工具调用轮数达到上限，暂时无法完成回答。");
             }
 
             var action = repeatGuard.beforeRound(aiMessage.toolExecutionRequests());
             if (action == RepeatGuard.Action.STOP) {
-                return "连续三轮请求同一项查询，已停止重复调用。请补充或调整查询条件。";
+                return trace.finish("REPEAT_LIMIT", "连续三轮请求同一项查询，已停止重复调用。请补充或调整查询条件。");
             }
 
             // 5. 保存模型的工具调用请求
             messages.add(aiMessage);
 
             // 6. 执行模型请求的工具
+            var calls = trace.rounds.getLast().calls.iterator();
             for (ToolExecutionRequest toolRequest :
                     aiMessage.toolExecutionRequests()) {
-                log.info("Tool round={} id={} name={} args={}", toolRounds + 1,
-                        toolRequest.id(), toolRequest.name(), toolRequest.arguments());
-                String result;
-                if (action == RepeatGuard.Action.REUSE) {
-                    result = repeatGuard.reuse();
-                } else {
-                    result = toolRegistry.execute(toolRequest.name(), toolRequest.arguments());
-                    repeatGuard.remember(result);
-                }
-                log.debug("Tool id={} result={}", toolRequest.id(), result);
+                var call = calls.next();
+                boolean reuse = action == RepeatGuard.Action.REUSE;
+                if (!reuse) trace.toolCalls++;
+                String result = call.run(reuse, () -> reuse ? repeatGuard.reuse()
+                        : toolRegistry.execute(toolRequest.name(), toolRequest.arguments()));
+                if (!reuse) repeatGuard.remember(result);
 
                 // 7. 将工具结果交还给模型
                 ToolExecutionResultMessage resultMessage =

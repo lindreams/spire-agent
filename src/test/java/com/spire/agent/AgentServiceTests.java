@@ -33,7 +33,7 @@ class AgentServiceTests {
     }
 
     @Test
-    void registersThreeToolsAndPreservesParallelCallHistory() {
+    void registersAllToolsAndPreservesParallelCallHistory() {
         var calls = AiMessage.from(
                 request("s1", "search_cards", """
                         {"gameCode":"STS1","locale":"zh","keyword":"冲刺"}
@@ -48,7 +48,8 @@ class AgentServiceTests {
         verify(client, times(2)).chat(requests.capture());
         for (var req : requests.getAllValues()) {
             assertThat(req.toolSpecifications()).extracting(ToolSpecification::name)
-                    .containsExactlyInAnyOrder("search_cards", "get_card", "filter_cards");
+                    .containsExactlyInAnyOrder("search_cards", "get_card", "filter_cards",
+                            "search_relics", "search_potions", "search_monsters", "search_events", "search_keywords");
         }
         var messages = requests.getValue().messages();
         assertThat(messages).hasSize(5);
@@ -77,5 +78,40 @@ class AgentServiceTests {
         assertThat(new AgentService(client, new ToolRegistry(List.of(different))).chat("test")).contains("上限");
         verify(different, times(5)).execute(anyString());
         verify(client, times(6)).chat(any(ChatRequest.class));
+    }
+
+    @Test
+    void tracesUsageReuseAndSkippedCallsPerRequest() {
+        var tools = mock(ToolRegistry.class);
+        when(tools.specifications()).thenReturn(registry.specifications());
+        when(tools.execute("search_cards", "{}")).thenReturn("[]");
+        var repeated = ChatResponse.builder()
+                .aiMessage(AiMessage.from(request("one", "search_cards", "{}")))
+                .tokenUsage(new dev.langchain4j.model.output.TokenUsage(12, 4)).build();
+        when(client.chat(any(ChatRequest.class))).thenReturn(repeated, repeated, repeated,
+                response(AiMessage.from("done")));
+        var service = new AgentService(client, tools);
+        var trace = service.chatWithTrace("first");
+        assertThat(trace.reason).isEqualTo("REPEAT_LIMIT");
+        assertThat(trace.totalTokens).isEqualTo(48);
+        assertThat(trace.toolCalls).isOne();
+        assertThat(trace.rounds).extracting(r -> r.calls.getFirst().status)
+                .containsExactly("EXECUTED", "REUSED", "SKIPPED");
+        var next = service.chatWithTrace("second");
+        assertThat(next.requestId).isNotEqualTo(trace.requestId);
+        assertThat(next.totalTokens).isNull();
+        assertThat(next.toolCalls).isZero();
+        assertThat(next.reason).isEqualTo("ANSWER");
+    }
+
+    @Test
+    void archiveRejectsInvalidQueriesBeforeOpeningFiles() {
+        for (String args : List.of("{", "[]", "{}", """
+                {"gameCode":"../sts1","locale":"zh","keyword":"锚"}
+                """, """
+                {"gameCode":"STS2","locale":"en","keyword":123}
+                """)) {
+            assertThat(registry.execute("search_relics", args)).contains("INVALID_ARGUMENT");
+        }
     }
 }
