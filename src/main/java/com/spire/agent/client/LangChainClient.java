@@ -34,26 +34,4 @@ public class LangChainClient {
     public ChatResponse chat(ChatRequest request) {
         return chatModel.chat(request);
     }
-
-
-    public String chat(String message) {
-        ChatRequest request = ChatRequest.builder()
-                .messages(List.of(
-                        SystemMessage.from("""
-                            你是一个专业、严谨的杀戮尖塔游戏助手。
-                            涉及具体卡牌属性和效果时，必须调用卡牌查询工具。
-                            """),
-                        UserMessage.from(message)
-                ))
-                .toolSpecifications(List.of(
-                        CardSearchTool.specification()
-                ))
-                .build();
-
-        AiMessage aiMessage = chatModel.chat(request).aiMessage();
-
-        System.out.println(aiMessage);
-
-        return aiMessage.toString();
-    }
 }

@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 @Component
-public class CardDetailTool {
+public class CardDetailTool implements AgentTool {
     private static final Logger log = LoggerFactory.getLogger(CardDetailTool.class);
     private final CardService cardService;
     private final ObjectMapper objectMapper;
@@ -24,8 +24,8 @@ public class CardDetailTool {
         this.cardService = cardService;
         this.objectMapper = objectMapper;
     }
-
-    public static ToolSpecification specification() {
+    @Override
+    public ToolSpecification specification() {
 
         return ToolSpecification.builder()
                 .name("get_card")

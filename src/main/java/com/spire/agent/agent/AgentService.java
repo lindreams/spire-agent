@@ -3,6 +3,9 @@ package com.spire.agent.service;
 import com.spire.agent.client.LangChainClient;
 import com.spire.agent.tool.CardSearchTool;
 import com.spire.agent.tool.CardDetailTool;
+import com.spire.agent.tool.ToolRegistry;
+import dev.langchain4j.agent.tool.Tool;
+import dev.langchain4j.agent.tool.ToolSpecification;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
@@ -18,18 +21,16 @@ import java.util.List;
 public class AgentService {
 
     private static final Logger log = LoggerFactory.getLogger(AgentService.class);
-    private final CardDetailTool cardDetailTool;
     private final LangChainClient langChainClient;
-    private final CardSearchTool cardSearchTool;
+    private final ToolRegistry toolRegistry;
 
     private static final int MAX_TOOL_ROUNDS = 5;
 
     public AgentService(
-            LangChainClient langChainClient,
-            CardSearchTool cardSearchTool, CardDetailTool cardDetailTool) {
-        this.cardDetailTool = cardDetailTool;
+            LangChainClient langChainClient, ToolRegistry toolRegistry) {
+        this.toolRegistry = toolRegistry;
         this.langChainClient = langChainClient;
-        this.cardSearchTool = cardSearchTool;
+
     }
 
     public String chat(String message) {
@@ -60,9 +61,7 @@ public class AgentService {
             // 构建模型请求
             ChatRequest request = ChatRequest.builder()
                     .messages(messages)
-                    .toolSpecifications(List.of(
-                            CardSearchTool.specification(), CardDetailTool.specification()
-                    ))
+                    .toolSpecifications(toolRegistry.specifications())
                     .build();
 
             // 调用模型
@@ -97,7 +96,7 @@ public class AgentService {
                 if (action == RepeatGuard.Action.REUSE) {
                     result = repeatGuard.reuse();
                 } else {
-                    result = executeTool(toolRequest);
+                    result = toolRegistry.execute(toolRequest.name(), toolRequest.arguments());
                     repeatGuard.remember(result);
                 }
                 log.debug("Tool id={} result={}", toolRequest.id(), result);
@@ -114,17 +113,5 @@ public class AgentService {
 
             toolRounds++;
         }
-    }
-
-    // 工具分发
-    private String executeTool(ToolExecutionRequest request) {
-
-        return switch (request.name()) {
-            case "search_cards" ->
-                    cardSearchTool.execute(request.arguments());
-
-            case "get_card" -> cardDetailTool.execute(request.arguments());
-            default -> "未知工具：" + request.name();
-        };
     }
 }

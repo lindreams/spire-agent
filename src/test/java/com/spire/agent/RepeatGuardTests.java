@@ -4,6 +4,10 @@ import com.spire.agent.client.LangChainClient;
 import com.spire.agent.service.AgentService;
 import com.spire.agent.tool.CardDetailTool;
 import com.spire.agent.tool.CardSearchTool;
+import com.spire.agent.tool.ToolRegistry;
+import dev.langchain4j.agent.tool.ToolSpecification;
+import org.junit.jupiter.api.BeforeEach;
+import java.util.List;
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
 import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.ToolExecutionResultMessage;
@@ -26,7 +30,14 @@ class RepeatGuardTests {
     private final LangChainClient client = mock(LangChainClient.class);
     private final CardDetailTool detail = mock(CardDetailTool.class);
     private final CardSearchTool search = mock(CardSearchTool.class);
-    private final AgentService agent = new AgentService(client, search, detail);
+    private AgentService agent;
+
+    @BeforeEach
+    void configureTools() {
+        when(search.specification()).thenReturn(ToolSpecification.builder().name("search_cards").build());
+        when(detail.specification()).thenReturn(ToolSpecification.builder().name("get_card").build());
+        agent = new AgentService(client, new ToolRegistry(List.of(search, detail)));
+    }
 
     private static ToolExecutionRequest call(String id, String args) {
         return ToolExecutionRequest.builder().id(id).name("get_card").arguments(args).build();

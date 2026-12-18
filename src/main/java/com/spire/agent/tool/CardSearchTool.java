@@ -14,7 +14,7 @@ import java.util.Locale;
 import java.util.Map;
 
 @Component
-public class CardSearchTool {
+public class CardSearchTool implements AgentTool{
 
     private final CardService cardService;
     private final ObjectMapper objectMapper;
@@ -25,7 +25,8 @@ public class CardSearchTool {
         this.objectMapper = objectMapper;
     }
 
-    public static ToolSpecification specification() {
+    @Override
+    public ToolSpecification specification() {
 
         return ToolSpecification.builder()
                 .name("search_cards")

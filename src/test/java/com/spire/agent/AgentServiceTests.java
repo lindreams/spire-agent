@@ -3,7 +3,8 @@ package com.spire.agent;
 import com.spire.agent.client.LangChainClient;
 import com.spire.agent.service.AgentService;
 import com.spire.agent.tool.CardDetailTool;
-import com.spire.agent.tool.CardSearchTool;
+import com.spire.agent.tool.ToolRegistry;
+import java.util.List;
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
 import dev.langchain4j.agent.tool.ToolSpecification;
 import dev.langchain4j.data.message.AiMessage;
@@ -20,8 +21,7 @@ import static org.mockito.Mockito.*;
 
 @SpringBootTest
 class AgentServiceTests {
-    @Autowired CardSearchTool search;
-    @Autowired CardDetailTool detail;
+    @Autowired ToolRegistry registry;
     private final LangChainClient client = mock(LangChainClient.class);
 
     private static ChatResponse response(AiMessage message) {
@@ -33,7 +33,7 @@ class AgentServiceTests {
     }
 
     @Test
-    void registersBothToolsAndPreservesParallelCallHistory() {
+    void registersThreeToolsAndPreservesParallelCallHistory() {
         var calls = AiMessage.from(
                 request("s1", "search_cards", """
                         {"gameCode":"STS1","locale":"zh","keyword":"冲刺"}
@@ -42,13 +42,13 @@ class AgentServiceTests {
                         {"gameCode":"STS1","locale":"zh","externalId":"BASH"}
                         """));
         when(client.chat(any(ChatRequest.class))).thenReturn(response(calls), response(AiMessage.from("done")));
-        assertThat(new AgentService(client, search, detail).chat("test")).isEqualTo("done");
+        assertThat(new AgentService(client, registry).chat("test")).isEqualTo("done");
 
         var requests = ArgumentCaptor.forClass(ChatRequest.class);
         verify(client, times(2)).chat(requests.capture());
         for (var req : requests.getAllValues()) {
             assertThat(req.toolSpecifications()).extracting(ToolSpecification::name)
-                    .containsExactlyInAnyOrder("search_cards", "get_card");
+                    .containsExactlyInAnyOrder("search_cards", "get_card", "filter_cards");
         }
         var messages = requests.getValue().messages();
         assertThat(messages).hasSize(5);
@@ -66,6 +66,7 @@ class AgentServiceTests {
     @Test
     void stopsAfterFiveToolRounds() {
         var different = mock(CardDetailTool.class);
+        when(different.specification()).thenReturn(ToolSpecification.builder().name("get_card").build());
         when(different.execute(anyString())).thenReturn("{\"found\":false}");
         var sequence = new java.util.concurrent.atomic.AtomicInteger();
         when(client.chat(any(ChatRequest.class))).thenAnswer(invocation -> {
@@ -73,7 +74,7 @@ class AgentServiceTests {
             String args = "{\"gameCode\":\"STS1\",\"locale\":\"zh\",\"externalId\":\"CARD_" + n + "\"}";
             return response(AiMessage.from(request("id" + n, "get_card", args)));
         });
-        assertThat(new AgentService(client, search, different).chat("test")).contains("上限");
+        assertThat(new AgentService(client, new ToolRegistry(List.of(different))).chat("test")).contains("上限");
         verify(different, times(5)).execute(anyString());
         verify(client, times(6)).chat(any(ChatRequest.class));
     }
