@@ -9,10 +9,18 @@ import dev.langchain4j.agent.tool.ToolExecutionRequest;
 import dev.langchain4j.data.message.*;
 import dev.langchain4j.model.chat.request.ChatRequest;
 import dev.langchain4j.model.chat.response.ChatResponse;
+import dev.langchain4j.model.output.FinishReason;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.CancellationException;
+
+import static com.spire.agent.service.ExecutionBudget.Decision.ALLOW;
+import static com.spire.agent.service.ExecutionBudget.Phase.*;
 
 @Service
 public class AgentService {
@@ -21,13 +29,17 @@ public class AgentService {
     private final LangChainClient langChainClient;
     private final ToolRegistry toolRegistry;
 
-    private static final int MAX_TOOL_ROUNDS = 5;
+    private final ExecutionBudget.Limits limits;
 
-    public AgentService(
-            LangChainClient langChainClient, ToolRegistry toolRegistry) {
-        this.toolRegistry = toolRegistry;
-        this.langChainClient = langChainClient;
+    @Autowired
+    public AgentService(LangChainClient client, ToolRegistry registry) {
+        this(client, registry, ExecutionBudget.Limits.defaults());
+    }
 
+    AgentService(LangChainClient client, ToolRegistry registry, ExecutionBudget.Limits limits) {
+        this.langChainClient = client;
+        this.toolRegistry = registry;
+        this.limits = limits;
     }
 
     public String chat(String message) {
@@ -39,20 +51,23 @@ public class AgentService {
 
     public AgentTrace chatWithTrace(String message) {
         var trace = new AgentTrace(message);
+        var budget = new ExecutionBudget(limits);
         long start = System.nanoTime();
         try {
-            run(message, trace);
+            run(message, trace, budget);
             return trace;
         } catch (RuntimeException e) {
             trace.error = e.getClass().getName();
             throw e;
         } finally {
+            trace.budgetUsed = budget.snapshot();
+            trace.toolCalls = trace.budgetUsed.callsUsed();
             trace.elapsedMs = AgentTrace.millis(start);
             log.info("agent_trace {}", JSON.writeValueAsString(trace));
         }
     }
 
-    private String run(String message, AgentTrace trace) {
+    private String run(String message, AgentTrace trace, ExecutionBudget budget) {
         // 1. 初始化消息上下文
         List<ChatMessage> messages = new ArrayList<>();
 
@@ -70,63 +85,113 @@ public class AgentService {
 
         messages.add(UserMessage.from(message));
 
-        int toolRounds = 0;
         var repeatGuard = new RepeatGuard();
-
-        // 2. Agent Loop
+        var evidence = new ArrayList<FinalSynthesis.Observation>();
         while (true) {
-
-            // 构建模型请求
-            ChatRequest request = ChatRequest.builder()
-                    .messages(messages)
-                    .toolSpecifications(toolRegistry.specifications())
-                    .build();
-
-            // 调用模型
-            ChatResponse response = trace.model(() -> langChainClient.chat(request));
-
-            AiMessage aiMessage = response.aiMessage();
-
-            // 3. 模型直接回答，结束循环
-            if (!aiMessage.hasToolExecutionRequests()) {
-                return trace.finish("ANSWER", aiMessage.text());
+            var admission = budget.checkModel(ASK);
+            if (admission != ALLOW) {
+                return finishWithEvidence(trace, budget, evidence, admission.name());
+            }
+            var request = ChatRequest.builder().messages(messages)
+                    .toolSpecifications(toolRegistry.specifications()).build();
+            admission = budget.beginModel(ASK);
+            if (admission != ALLOW) {
+                return finishWithEvidence(trace, budget, evidence, admission.name());
+            }
+            var response = trace.model(ASK, budget, () -> langChainClient.chat(request));
+            var ai = response.aiMessage();
+            if (completeAnswer(response)) return trace.finish("ANSWER", ai.text());
+            if (response.finishReason() == FinishReason.CONTENT_FILTER) {
+                return trace.finish("DEGRADED", "本次请求无法完成。");
+            }
+            if (response.finishReason() != FinishReason.TOOL_EXECUTION || !validBatch(ai)) {
+                String reason = response.finishReason() == FinishReason.LENGTH ? "LENGTH" : "INVALID_RESPONSE";
+                trace.rounds.getLast().calls.forEach(call -> call.skipReason = reason);
+                return finishWithEvidence(trace, budget, evidence, reason);
             }
 
-            // 4. 限制工具调用轮数
-            if (toolRounds >= MAX_TOOL_ROUNDS) {
-                return trace.finish("ROUND_LIMIT", "工具调用轮数达到上限，暂时无法完成回答。");
+            if (budget.beginRound() != ALLOW) throw new IllegalStateException("Unexpected tool round");
+            var action = repeatGuard.beforeRound(ai.toolExecutionRequests());
+            var round = trace.rounds.getLast();
+            int roundNumber = budget.snapshot().roundsUsed();
+            var batch = new ArrayList<ChatMessage>();
+            batch.add(ai);
+            for (int i = 0; i < round.calls.size(); i++) {
+                var call = round.calls.get(i);
+                var tool = ai.toolExecutionRequests().get(i);
+                String result = dispatch(call, repeatGuard, action, budget, roundNumber, i);
+                batch.add(ToolExecutionResultMessage.from(tool, result));
+                evidence.add(new FinalSynthesis.Observation(roundNumber, call.id, call.name,
+                        call.arguments, call.status, result));
             }
-
-            var action = repeatGuard.beforeRound(aiMessage.toolExecutionRequests());
+            messages.addAll(batch);
+            round.batchCommitted = true;
             if (action == RepeatGuard.Action.STOP) {
-                return trace.finish("REPEAT_LIMIT", "连续三轮请求同一项查询，已停止重复调用。请补充或调整查询条件。");
+                return finishWithEvidence(trace, budget, evidence, "REPEAT_STOP");
             }
-
-            // 5. 保存模型的工具调用请求
-            messages.add(aiMessage);
-
-            // 6. 执行模型请求的工具
-            var calls = trace.rounds.getLast().calls.iterator();
-            for (ToolExecutionRequest toolRequest :
-                    aiMessage.toolExecutionRequests()) {
-                var call = calls.next();
-                boolean reuse = action == RepeatGuard.Action.REUSE;
-                if (!reuse) trace.toolCalls++;
-                String result = call.run(reuse, () -> reuse ? repeatGuard.reuse()
-                        : toolRegistry.execute(toolRequest.name(), toolRequest.arguments()));
-                if (!reuse) repeatGuard.remember(result);
-
-                // 7. 将工具结果交还给模型
-                ToolExecutionResultMessage resultMessage =
-                        ToolExecutionResultMessage.from(
-                                toolRequest,
-                                result
-                        );
-
-                messages.add(resultMessage);
-            }
-
-            toolRounds++;
         }
+    }
+
+    private static boolean completeAnswer(ChatResponse response) {
+        var ai = response.aiMessage();
+        return response.finishReason() == FinishReason.STOP && !ai.hasToolExecutionRequests()
+                && ai.text() != null && !ai.text().isBlank();
+    }
+
+    private static boolean validBatch(AiMessage ai) {
+        var ids = new HashSet<String>();
+        for (ToolExecutionRequest tool : ai.toolExecutionRequests()) {
+            if (tool.id() == null || tool.id().isBlank() || !ids.add(tool.id())
+                    || tool.name() == null || tool.name().isBlank()) return false;
+        }
+        return !ids.isEmpty();
+    }
+
+    private String dispatch(AgentTrace.Call call, RepeatGuard guard, RepeatGuard.Action action,
+                            ExecutionBudget budget, int round, int ordinal) {
+        if (action == RepeatGuard.Action.REUSE) return call.run(true, guard::reuse);
+        if (action == RepeatGuard.Action.STOP) {
+            call.skipReason = "REPEAT_STOP";
+        } else {
+            var decision = budget.tryStartCall(round, ordinal);
+            if (decision != ALLOW) call.skipReason = decision.name();
+        }
+        if (call.skipReason != null) {
+            call.result = "{\"status\":\"SKIPPED\",\"executed\":false,\"reason\":\"" + call.skipReason + "\"}";
+            return call.result;
+        }
+        String result;
+        try {
+            result = call.run(false, () -> Objects.requireNonNull(toolRegistry.execute(call.name, call.arguments)));
+        } catch (RuntimeException e) {
+            if (e instanceof CancellationException || Thread.currentThread().isInterrupted()) throw e;
+            result = "{\"error\":\"TOOL_FAILED\"}";
+            call.result = result;
+        }
+        guard.remember(result);
+        return result;
+    }
+
+    private String finishWithEvidence(AgentTrace trace, ExecutionBudget budget,
+                                      List<FinalSynthesis.Observation> evidence, String reason) {
+        trace.retrievalStopReason = reason;
+        var request = FinalSynthesis.build(trace.question, evidence);
+        var admission = budget.beginModel(FINAL);
+        if (admission != ALLOW) {
+            trace.finalFailure = admission.name();
+        } else {
+            try {
+                var response = trace.model(FINAL, budget, () -> langChainClient.chat(request));
+                if (completeAnswer(response)) return trace.finish("ANSWER", response.aiMessage().text());
+                trace.rounds.getLast().calls.forEach(call -> call.skipReason = "FINAL_TOOLS_DISABLED");
+                trace.finalFailure = response.aiMessage().hasToolExecutionRequests()
+                        ? "FINAL_TOOLS_DISABLED" : response.finishReason() == FinishReason.LENGTH
+                        ? "LENGTH" : "INVALID_FINAL_RESPONSE";
+            } catch (RuntimeException e) {
+                if (e instanceof CancellationException || Thread.currentThread().isInterrupted()) throw e;
+                trace.finalFailure = e.getClass().getName();
+            }
+        }
+        return trace.finish("DEGRADED", "本次未能完成回答，请缩小问题范围或稍后重试。");
     }
 }

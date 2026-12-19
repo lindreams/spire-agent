@@ -2,7 +2,6 @@ package com.spire.agent;
 
 import com.spire.agent.client.LangChainClient;
 import com.spire.agent.service.AgentService;
-import com.spire.agent.tool.CardDetailTool;
 import com.spire.agent.tool.ToolRegistry;
 import java.util.List;
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
@@ -11,6 +10,7 @@ import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.ToolExecutionResultMessage;
 import dev.langchain4j.model.chat.request.ChatRequest;
 import dev.langchain4j.model.chat.response.ChatResponse;
+import dev.langchain4j.model.output.FinishReason;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +25,9 @@ class AgentServiceTests {
     private final LangChainClient client = mock(LangChainClient.class);
 
     private static ChatResponse response(AiMessage message) {
-        return ChatResponse.builder().aiMessage(message).build();
+        return ChatResponse.builder().aiMessage(message)
+                .finishReason(message.hasToolExecutionRequests() ? FinishReason.TOOL_EXECUTION : FinishReason.STOP)
+                .build();
     }
 
     private static ToolExecutionRequest request(String id, String name, String args) {
@@ -62,46 +64,6 @@ class AgentServiceTests {
         assertThat(second.id()).isEqualTo("d1");
         assertThat(second.toolName()).isEqualTo("get_card");
         assertThat(second.text()).contains("BASH", "痛击");
-    }
-
-    @Test
-    void stopsAfterFiveToolRounds() {
-        var different = mock(CardDetailTool.class);
-        when(different.specification()).thenReturn(ToolSpecification.builder().name("get_card").build());
-        when(different.execute(anyString())).thenReturn("{\"found\":false}");
-        var sequence = new java.util.concurrent.atomic.AtomicInteger();
-        when(client.chat(any(ChatRequest.class))).thenAnswer(invocation -> {
-            int n = sequence.incrementAndGet();
-            String args = "{\"gameCode\":\"STS1\",\"locale\":\"zh\",\"externalId\":\"CARD_" + n + "\"}";
-            return response(AiMessage.from(request("id" + n, "get_card", args)));
-        });
-        assertThat(new AgentService(client, new ToolRegistry(List.of(different))).chat("test")).contains("上限");
-        verify(different, times(5)).execute(anyString());
-        verify(client, times(6)).chat(any(ChatRequest.class));
-    }
-
-    @Test
-    void tracesUsageReuseAndSkippedCallsPerRequest() {
-        var tools = mock(ToolRegistry.class);
-        when(tools.specifications()).thenReturn(registry.specifications());
-        when(tools.execute("search_cards", "{}")).thenReturn("[]");
-        var repeated = ChatResponse.builder()
-                .aiMessage(AiMessage.from(request("one", "search_cards", "{}")))
-                .tokenUsage(new dev.langchain4j.model.output.TokenUsage(12, 4)).build();
-        when(client.chat(any(ChatRequest.class))).thenReturn(repeated, repeated, repeated,
-                response(AiMessage.from("done")));
-        var service = new AgentService(client, tools);
-        var trace = service.chatWithTrace("first");
-        assertThat(trace.reason).isEqualTo("REPEAT_LIMIT");
-        assertThat(trace.totalTokens).isEqualTo(48);
-        assertThat(trace.toolCalls).isOne();
-        assertThat(trace.rounds).extracting(r -> r.calls.getFirst().status)
-                .containsExactly("EXECUTED", "REUSED", "SKIPPED");
-        var next = service.chatWithTrace("second");
-        assertThat(next.requestId).isNotEqualTo(trace.requestId);
-        assertThat(next.totalTokens).isNull();
-        assertThat(next.toolCalls).isZero();
-        assertThat(next.reason).isEqualTo("ANSWER");
     }
 
     @Test

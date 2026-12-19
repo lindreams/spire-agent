@@ -11,6 +11,8 @@ public final class AgentTrace {
     public final String question;
     public final List<Round> rounds = new ArrayList<>();
     public int toolCalls;
+    public ExecutionBudget.Snapshot budgetUsed;
+    public String retrievalStopReason, finalFailure;
     public Integer totalTokens = 0;
     public double elapsedMs;
     public String reason = "ERROR";
@@ -22,8 +24,10 @@ public final class AgentTrace {
     static double millis(long start) { return (System.nanoTime() - start) / 1e6; }
 
     public static final class Round {
+        public ExecutionBudget.Snapshot budgetAtDispatch;
+        public boolean batchCommitted;
         public double modelMs;
-        public String text, finishReason;
+        public String phase, text, finishReason;
         public Integer inputTokens, outputTokens, totalTokens;
         public final List<Call> calls = new ArrayList<>();
     }
@@ -31,7 +35,7 @@ public final class AgentTrace {
     public static final class Call {
         public final String id, name, arguments;
         public String status = "SKIPPED";
-        public String result;
+        public String result, skipReason;
         public double elapsedMs;
 
         Call(ToolExecutionRequest request) {
@@ -53,8 +57,10 @@ public final class AgentTrace {
         }
     }
 
-    ChatResponse model(Supplier<ChatResponse> execute) {
+    ChatResponse model(ExecutionBudget.Phase phase, ExecutionBudget budget, Supplier<ChatResponse> execute) {
         Round round = new Round();
+        round.phase = phase.name();
+        round.budgetAtDispatch = budget.snapshot();
         rounds.add(round);
         long start = System.nanoTime();
         ChatResponse response;

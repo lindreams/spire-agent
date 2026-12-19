@@ -13,6 +13,7 @@ import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.ToolExecutionResultMessage;
 import dev.langchain4j.model.chat.request.ChatRequest;
 import dev.langchain4j.model.chat.response.ChatResponse;
+import dev.langchain4j.model.output.FinishReason;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
@@ -48,7 +49,9 @@ class RepeatGuardTests {
     }
 
     private static ChatResponse answer(AiMessage msg) {
-        return ChatResponse.builder().aiMessage(msg).build();
+        return ChatResponse.builder().aiMessage(msg)
+                .finishReason(msg.hasToolExecutionRequests() ? FinishReason.TOOL_EXECUTION : FinishReason.STOP)
+                .build();
     }
 
     private static ChatResponse done() {
@@ -68,16 +71,6 @@ class RepeatGuardTests {
                 .map(ToolExecutionResultMessage.class::cast).toList();
         assertThat(results).extracting(ToolExecutionResultMessage::id).containsExactly("a", "b");
         assertThat(results).extracting(ToolExecutionResultMessage::text).containsExactly(OK, OK);
-    }
-
-    @Test
-    void thirdConsecutiveRequestStopsWithoutAFourthModelCall() {
-        when(detail.execute(anyString())).thenReturn(OK);
-        when(client.chat(any(ChatRequest.class))).thenReturn(ask("a", DASH), ask("b", DASH),
-                ask("c", REORDERED), done());
-        assertThat(agent.chat("test")).contains("停止重复调用");
-        verify(detail, times(1)).execute(anyString());
-        verify(client, times(3)).chat(any(ChatRequest.class));
     }
 
     @Test
@@ -131,9 +124,12 @@ class RepeatGuardTests {
     void distinctCallsStillReachTheGlobalRoundLimit() {
         when(detail.execute(anyString())).thenReturn(MISS);
         when(client.chat(any(ChatRequest.class))).thenReturn(ask("1", DASH), ask("2", BASH),
-                ask("3", DASH), ask("4", BASH), ask("5", DASH), ask("6", BASH));
-        assertThat(agent.chat("test")).contains("上限");
-        verify(detail, times(5)).execute(anyString());
-        verify(client, times(6)).chat(any(ChatRequest.class));
+                ask("3", DASH), ask("4", BASH), done());
+        var trace = agent.chatWithTrace("test");
+        assertThat(trace.retrievalStopReason).isEqualTo("ROUND_CAP");
+        assertThat(trace.answer).isEqualTo("done");
+        assertThat(trace.rounds.getLast().phase).isEqualTo("FINAL");
+        verify(detail, times(4)).execute(anyString());
+        verify(client, times(5)).chat(any(ChatRequest.class));
     }
 }

@@ -8,6 +8,7 @@ import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.model.chat.request.ChatRequest;
 import dev.langchain4j.model.chat.response.ChatResponse;
+import dev.langchain4j.model.output.FinishReason;
 import dev.langchain4j.model.output.TokenUsage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -36,7 +37,9 @@ class DevRunTests {
     }
 
     private static ChatResponse reply(AiMessage message) {
-        return ChatResponse.builder().aiMessage(message).tokenUsage(new TokenUsage(11, 3)).build();
+        return ChatResponse.builder().aiMessage(message)
+                .finishReason(message.hasToolExecutionRequests() ? FinishReason.TOOL_EXECUTION : FinishReason.STOP)
+                .tokenUsage(new TokenUsage(11, 3)).build();
     }
 
     @Test void allQuestionsOfflineNoHistoryNoHiddenContext() throws Exception {

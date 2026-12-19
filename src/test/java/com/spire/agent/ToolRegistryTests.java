@@ -11,6 +11,7 @@ import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.ToolExecutionResultMessage;
 import dev.langchain4j.model.chat.request.ChatRequest;
 import dev.langchain4j.model.chat.response.ChatResponse;
+import dev.langchain4j.model.output.FinishReason;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import tools.jackson.databind.ObjectMapper;
@@ -61,8 +62,8 @@ class ToolRegistryTests {
                         new CardPage.Item("BODY_SLAM", "Body Slam", "en", "ironclad",
                                 "Attack", "Common", "Enemy", 1, null))));
         when(client.chat(any(ChatRequest.class))).thenReturn(
-                ChatResponse.builder().aiMessage(AiMessage.from(call)).build(),
-                ChatResponse.builder().aiMessage(AiMessage.from("15")).build());
+                ChatResponse.builder().finishReason(FinishReason.TOOL_EXECUTION).aiMessage(AiMessage.from(call)).build(),
+                ChatResponse.builder().finishReason(FinishReason.STOP).aiMessage(AiMessage.from("15")).build());
         assertThat(new AgentService(client, registry).chat("count")).isEqualTo("15");
         verify(cards).filterCards(eq("STS1"), eq("zh"), argThat(f ->
                 "ironclad".equals(f.color()) && "Attack".equals(f.cardType())
